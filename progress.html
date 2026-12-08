@@ -1,0 +1,183 @@
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    name="description"
+    content="Track your vocabulary mastery, saved words, and past quiz scores on Lexaora."
+  />
+  <title>Lexaora — My Learning Progress</title>
+  <script>if(localStorage.getItem("lexaora_theme")==="dark")document.documentElement.setAttribute("data-theme","dark");</script>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Site Header & Navigation -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand" aria-label="Lexaora Home">
+        <span class="brand-mark" aria-hidden="true">L</span>
+        <span class="brand-name">Lexaora</span>
+      </a>
+
+      <nav class="primary-nav" id="primaryNav" aria-label="Primary Navigation">
+        <ul class="nav-list">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="categories.html" class="nav-link">Categories</a></li>
+          <li><a href="dictionary.html" class="nav-link">Dictionary</a></li>
+          <li><a href="flashcards.html" class="nav-link">Flashcards</a></li>
+          <li><a href="quiz.html" class="nav-link">Quiz</a></li>
+          <li><a href="progress.html" class="nav-link active" aria-current="page">Progress</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button
+          type="button"
+          class="theme-toggle"
+          id="themeToggle"
+          aria-label="Switch to dark mode"
+          aria-pressed="false"
+        >
+          🌙 Dark
+        </button>
+
+        <button
+          type="button"
+          class="nav-toggle"
+          id="navToggle"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+          aria-controls="primaryNav"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Page Header -->
+    <section class="page-header">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="index.html">Home</a>
+          <span aria-hidden="true">/</span>
+          <span>Progress</span>
+        </nav>
+        <h1>My Learning Progress</h1>
+        <p>
+          Review your saved words, track mastery across every category, and inspect your
+          recent quiz performance.
+        </p>
+      </div>
+    </section>
+
+    <!-- Summary Stats & Detailed Panels -->
+    <section class="section">
+      <div class="container">
+        <div class="stats-grid">
+          <div class="stat-item">
+            <span class="stat-value" id="progSavedCount">0</span>
+            <span class="stat-label">Saved Words</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-value" id="progMasteredCount">0</span>
+            <span class="stat-label">Mastered Words</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-value" id="progQuizzesCount">0</span>
+            <span class="stat-label">Quizzes Taken</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-value" id="progAverageScore">—</span>
+            <span class="stat-label">Average Accuracy</span>
+          </div>
+        </div>
+
+        <div class="progress-grid">
+          <!-- Category Mastery -->
+          <section class="panel" aria-labelledby="masteryHeading">
+            <h2 id="masteryHeading">Mastery by Category</h2>
+            <p>Mark words as mastered in the Dictionary or Flashcards to fill each bar.</p>
+
+            <div class="mastery-list" id="categoryMasteryList"></div>
+          </section>
+
+          <!-- Saved Words List -->
+          <section class="panel" aria-labelledby="savedHeading">
+            <div class="section-header" style="margin-bottom: 0.75rem;">
+              <div>
+                <h2 id="savedHeading">Saved Words</h2>
+                <p>Quick access to words you bookmarked for review.</p>
+              </div>
+              <a href="flashcards.html" class="text-link">Study in Flashcards →</a>
+            </div>
+
+            <ul class="saved-words-list" id="savedWordsList"></ul>
+          </section>
+        </div>
+
+        <!-- Quiz History Table -->
+        <section class="panel" style="margin-top: 1.5rem;" aria-labelledby="historyHeading">
+          <div class="section-header" style="margin-bottom: 0.75rem;">
+            <div>
+              <h2 id="historyHeading">Recent Quiz History</h2>
+              <p>Your latest quiz sessions saved in this browser.</p>
+            </div>
+            <button type="button" id="clearProgressBtn" class="btn btn-danger-outline btn-sm">
+              Reset All Progress
+            </button>
+          </div>
+
+          <div class="table-wrap">
+            <table class="history-table">
+              <thead>
+                <tr>
+                  <th scope="col">Date</th>
+                  <th scope="col">Category</th>
+                  <th scope="col">Quiz Mode</th>
+                  <th scope="col">Score</th>
+                  <th scope="col">Accuracy</th>
+                </tr>
+              </thead>
+              <tbody id="quizHistoryBody"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <!-- Site Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <a href="index.html" class="brand">
+          <span class="brand-mark" aria-hidden="true">L</span>
+          <span class="brand-name">Lexaora</span>
+        </a>
+        <p class="footer-note">
+          Learn words with meanings, synonyms, antonyms, and interactive quizzes.
+        </p>
+      </div>
+
+      <nav aria-label="Footer Navigation">
+        <ul class="footer-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="categories.html">Categories</a></li>
+          <li><a href="dictionary.html">Dictionary</a></li>
+          <li><a href="flashcards.html">Flashcards</a></li>
+          <li><a href="quiz.html">Quiz</a></li>
+          <li><a href="progress.html">Progress</a></li>
+        </ul>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="js/vocab-data.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/progress.js"></script>
+</body>
+</html>

@@ -1,0 +1,214 @@
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    name="description"
+    content="Practice vocabulary meanings, examples, synonyms, and antonyms with interactive flashcards on Lexaora."
+  />
+  <title>Lexaora — Flashcards Study Mode</title>
+  <script>if(localStorage.getItem("lexaora_theme")==="dark")document.documentElement.setAttribute("data-theme","dark");</script>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Site Header & Navigation -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand" aria-label="Lexaora Home">
+        <span class="brand-mark" aria-hidden="true">L</span>
+        <span class="brand-name">Lexaora</span>
+      </a>
+
+      <nav class="primary-nav" id="primaryNav" aria-label="Primary Navigation">
+        <ul class="nav-list">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="categories.html" class="nav-link">Categories</a></li>
+          <li><a href="dictionary.html" class="nav-link">Dictionary</a></li>
+          <li><a href="flashcards.html" class="nav-link active" aria-current="page">Flashcards</a></li>
+          <li><a href="quiz.html" class="nav-link">Quiz</a></li>
+          <li><a href="progress.html" class="nav-link">Progress</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button
+          type="button"
+          class="theme-toggle"
+          id="themeToggle"
+          aria-label="Switch to dark mode"
+          aria-pressed="false"
+        >
+          🌙 Dark
+        </button>
+
+        <button
+          type="button"
+          class="nav-toggle"
+          id="navToggle"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+          aria-controls="primaryNav"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Page Header -->
+    <section class="page-header">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="index.html">Home</a>
+          <span aria-hidden="true">/</span>
+          <span>Flashcards</span>
+        </nav>
+        <h1>Flashcards Study Mode</h1>
+        <p>
+          Test your recall before flipping each card to reveal its meaning, example sentence,
+          synonyms, and antonyms.
+        </p>
+      </div>
+    </section>
+
+    <!-- Study Controls & Flashcard Stage -->
+    <section class="section">
+      <div class="container">
+        <div class="study-controls">
+          <div class="field-group">
+            <label for="fcCategorySelect">Category</label>
+            <select id="fcCategorySelect" class="select">
+              <option value="all">All Categories</option>
+              <option value="academic">Academic &amp; Exam</option>
+              <option value="business">Business &amp; Leadership</option>
+              <option value="emotions">Emotions &amp; Tone</option>
+              <option value="nature">Nature &amp; Environment</option>
+              <option value="technology">Technology &amp; Innovation</option>
+              <option value="everyday">Everyday Advanced</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label for="fcModeSelect">Deck Filter</label>
+            <select id="fcModeSelect" class="select">
+              <option value="all">All Words</option>
+              <option value="unmastered">Still Learning</option>
+              <option value="saved">Saved Words Only</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label for="fcLevelSelect">Difficulty</label>
+            <select id="fcLevelSelect" class="select">
+              <option value="all">All Levels</option>
+              <option value="beginner">Beginner</option>
+              <option value="intermediate">Intermediate</option>
+              <option value="advanced">Advanced</option>
+            </select>
+          </div>
+
+          <button type="button" id="fcShuffleBtn" class="btn btn-outline">Shuffle Deck</button>
+        </div>
+
+        <div class="flashcard-progress-bar">
+          <span id="fcCounter">Card 1 of 15</span>
+          <div class="progress-track" aria-hidden="true">
+            <div class="progress-fill" id="fcProgressFill" style="width: 10%;"></div>
+          </div>
+          <span id="fcMasteredBadge" class="badge">0 Mastered</span>
+        </div>
+
+        <div class="flashcard-stage">
+          <article class="flashcard" id="flashcard" tabindex="0" aria-label="Vocabulary flashcard, click to flip">
+            <!-- Front Face -->
+            <div class="flashcard-face flashcard-front">
+              <span class="badge" id="fcCategoryBadge">Everyday Advanced</span>
+              <h2 class="flashcard-word" id="fcWord">Candid</h2>
+              <p class="wotd-meta">
+                <span class="phonetic" id="fcPhonetic">/ˈkæn.dɪd/</span>
+                <span class="pos-tag" id="fcPos">adjective</span>
+              </p>
+              <p class="flashcard-hint">Click the card or press “Flip Card” to see meaning, synonyms &amp; antonyms</p>
+            </div>
+
+            <!-- Back Face -->
+            <div class="flashcard-face flashcard-back">
+              <div>
+                <div class="wotd-header">
+                  <span class="badge" id="fcBackWord">Candid</span>
+                  <button type="button" class="icon-btn" id="fcSpeakBtn" aria-label="Listen to word">🔊 Listen</button>
+                </div>
+                <p class="wotd-meaning" id="fcMeaning">
+                  Truthful and straightforward; frank and open in expression.
+                </p>
+                <blockquote class="wotd-example" id="fcExample">
+                  “We appreciated her candid feedback on the presentation.”
+                </blockquote>
+              </div>
+
+              <div class="word-relations">
+                <div class="relation-group">
+                  <h3>Synonyms</h3>
+                  <ul class="tag-list" id="fcSynonyms">
+                    <li><span class="tag tag-syn">frank</span></li>
+                    <li><span class="tag tag-syn">honest</span></li>
+                    <li><span class="tag tag-syn">direct</span></li>
+                  </ul>
+                </div>
+                <div class="relation-group">
+                  <h3>Antonyms</h3>
+                  <ul class="tag-list" id="fcAntonyms">
+                    <li><span class="tag tag-ant">evasive</span></li>
+                    <li><span class="tag tag-ant">guarded</span></li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="flashcard-actions">
+          <button type="button" id="fcPrevBtn" class="btn btn-outline">← Previous</button>
+          <button type="button" id="fcFlipBtn" class="btn btn-primary">Flip Card</button>
+          <button type="button" id="fcPracticeBtn" class="btn btn-outline">Still Learning</button>
+          <button type="button" id="fcMasterBtn" class="btn btn-accent">✓ Mark Mastered</button>
+          <button type="button" id="fcNextBtn" class="btn btn-outline">Next →</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Site Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <a href="index.html" class="brand">
+          <span class="brand-mark" aria-hidden="true">L</span>
+          <span class="brand-name">Lexaora</span>
+        </a>
+        <p class="footer-note">
+          Learn words with meanings, synonyms, antonyms, and interactive quizzes.
+        </p>
+      </div>
+
+      <nav aria-label="Footer Navigation">
+        <ul class="footer-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="categories.html">Categories</a></li>
+          <li><a href="dictionary.html">Dictionary</a></li>
+          <li><a href="flashcards.html">Flashcards</a></li>
+          <li><a href="quiz.html">Quiz</a></li>
+          <li><a href="progress.html">Progress</a></li>
+        </ul>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="js/vocab-data.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/flashcards.js"></script>
+</body>
+</html>

@@ -1,0 +1,310 @@
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    name="description"
+    content="Lexaora — Build your vocabulary with curated word categories, clear meanings, synonyms, antonyms, flashcards, and interactive quizzes."
+  />
+  <title>Lexaora — Vocabulary Builder | Home</title>
+  <script>if(localStorage.getItem("lexaora_theme")==="dark")document.documentElement.setAttribute("data-theme","dark");</script>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Site Header & Navigation -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand" aria-label="Lexaora Home">
+        <span class="brand-mark" aria-hidden="true">L</span>
+        <span class="brand-name">Lexaora</span>
+      </a>
+
+      <nav class="primary-nav" id="primaryNav" aria-label="Primary Navigation">
+        <ul class="nav-list">
+          <li><a href="index.html" class="nav-link active" aria-current="page">Home</a></li>
+          <li><a href="categories.html" class="nav-link">Categories</a></li>
+          <li><a href="dictionary.html" class="nav-link">Dictionary</a></li>
+          <li><a href="flashcards.html" class="nav-link">Flashcards</a></li>
+          <li><a href="quiz.html" class="nav-link">Quiz</a></li>
+          <li><a href="progress.html" class="nav-link">Progress</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button
+          type="button"
+          class="theme-toggle"
+          id="themeToggle"
+          aria-label="Switch to dark mode"
+          aria-pressed="false"
+        >
+          🌙 Dark
+        </button>
+
+        <button
+          type="button"
+          class="nav-toggle"
+          id="navToggle"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+          aria-controls="primaryNav"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <p class="eyebrow">Daily Vocabulary Practice</p>
+          <h1>Master new words through meanings, connections, and quizzes.</h1>
+          <p class="hero-subtitle">
+            Explore curated word categories, compare synonyms and antonyms,
+            practice with flashcards, and test yourself with custom quizzes on Lexaora.
+          </p>
+
+          <!-- Quick Search Form with JS Validation -->
+          <div class="hero-search-wrap">
+            <form class="hero-search" id="homeSearchForm" action="dictionary.html" method="get" role="search" novalidate>
+              <label for="homeSearchInput" class="sr-only">Search for a word</label>
+              <input
+                type="search"
+                id="homeSearchInput"
+                name="q"
+                placeholder="Search a word, meaning, or synonym..."
+                autocomplete="off"
+                aria-describedby="homeSearchError"
+              />
+              <button type="submit" class="btn btn-primary">Search</button>
+            </form>
+            <p class="form-error" id="homeSearchError" role="alert" aria-live="polite"></p>
+          </div>
+
+          <div class="hero-actions">
+            <a href="categories.html" class="btn btn-primary">Explore Categories</a>
+            <a href="quiz.html" class="btn btn-outline">Start a Quiz</a>
+          </div>
+        </div>
+
+        <!-- Word of the Day Card -->
+        <aside class="wotd-card" aria-labelledby="wotdHeading">
+          <div class="wotd-header">
+            <span class="badge" id="wotdHeading">Word of the Day</span>
+            <button
+              type="button"
+              class="icon-btn"
+              id="wotdBookmarkBtn"
+              aria-label="Bookmark Word of the Day"
+              aria-pressed="false"
+            >
+              ☆ Save
+            </button>
+          </div>
+
+          <div class="wotd-word-row">
+            <div>
+              <h2 class="wotd-word" id="wotdWord">Eloquent</h2>
+              <p class="wotd-meta">
+                <span class="phonetic" id="wotdPhonetic">/ˈel.ə.kwənt/</span>
+                <span class="pos-tag" id="wotdPos">adjective</span>
+              </p>
+            </div>
+            <button
+              type="button"
+              class="icon-btn"
+              id="wotdSpeakBtn"
+              aria-label="Listen to pronunciation"
+            >
+              🔊 Listen
+            </button>
+          </div>
+
+          <p class="wotd-meaning" id="wotdMeaning">
+            Fluent, persuasive, and expressive in speaking or writing.
+          </p>
+
+          <blockquote class="wotd-example" id="wotdExample">
+            “She delivered an eloquent speech that moved the entire audience.”
+          </blockquote>
+
+          <div class="wotd-relations">
+            <div class="relation-group">
+              <h3>Synonyms</h3>
+              <ul class="tag-list" id="wotdSynonyms">
+                <li><a href="dictionary.html?q=articulate" class="tag tag-syn">articulate</a></li>
+                <li><a href="dictionary.html?q=fluent" class="tag tag-syn">fluent</a></li>
+                <li><a href="dictionary.html?q=expressive" class="tag tag-syn">expressive</a></li>
+              </ul>
+            </div>
+
+            <div class="relation-group">
+              <h3>Antonyms</h3>
+              <ul class="tag-list" id="wotdAntonyms">
+                <li><a href="dictionary.html?q=inarticulate" class="tag tag-ant">inarticulate</a></li>
+                <li><a href="dictionary.html?q=hesitant" class="tag tag-ant">hesitant</a></li>
+                <li><a href="dictionary.html?q=halting" class="tag tag-ant">halting</a></li>
+              </ul>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- User Quick Stats Strip -->
+    <section class="stats-strip" aria-label="Your learning summary">
+      <div class="container stats-grid">
+        <div class="stat-item">
+          <span class="stat-value" id="statTotalWords">90</span>
+          <span class="stat-label">Curated Words</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-value" id="statSavedCount">0</span>
+          <span class="stat-label">Saved Words</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-value" id="statMasteredCount">0</span>
+          <span class="stat-label">Words Mastered</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-value" id="statQuizAccuracy">—</span>
+          <span class="stat-label">Best Quiz Score</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Word Categories -->
+    <section class="section" aria-labelledby="categoriesHeading">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 id="categoriesHeading">Browse Word Categories</h2>
+            <p>Focus on the vocabulary topics that matter most to your goals.</p>
+          </div>
+          <a href="categories.html" class="text-link">View all categories →</a>
+        </div>
+
+        <div class="card-grid">
+          <article class="category-card">
+            <span class="category-badge">Academic</span>
+            <h3>Academic &amp; Exam</h3>
+            <p>High-utility words for essays, research papers, and standardized tests.</p>
+            <a href="dictionary.html?category=academic" class="card-link">Explore words →</a>
+          </article>
+
+          <article class="category-card">
+            <span class="category-badge">Workplace</span>
+            <h3>Business &amp; Leadership</h3>
+            <p>Precise terms for meetings, strategy, negotiation, and clear emails.</p>
+            <a href="dictionary.html?category=business" class="card-link">Explore words →</a>
+          </article>
+
+          <article class="category-card">
+            <span class="category-badge">Expression</span>
+            <h3>Emotions &amp; Tone</h3>
+            <p>Nuanced adjectives and verbs to describe feelings, mood, and attitude.</p>
+            <a href="dictionary.html?category=emotions" class="card-link">Explore words →</a>
+          </article>
+
+          <article class="category-card">
+            <span class="category-badge">Science</span>
+            <h3>Nature &amp; Environment</h3>
+            <p>Descriptive language for ecosystems, weather, and the natural world.</p>
+            <a href="dictionary.html?category=nature" class="card-link">Explore words →</a>
+          </article>
+
+          <article class="category-card">
+            <span class="category-badge">Digital</span>
+            <h3>Technology &amp; Innovation</h3>
+            <p>Modern vocabulary for software, systems, and rapid technological change.</p>
+            <a href="dictionary.html?category=technology" class="card-link">Explore words →</a>
+          </article>
+
+          <article class="category-card">
+            <span class="category-badge">Everyday</span>
+            <h3>Everyday Advanced</h3>
+            <p>Upgrade common phrasing with crisp, memorable words for daily conversation.</p>
+            <a href="dictionary.html?category=everyday" class="card-link">Explore words →</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Learning Workflow / Feature Highlights -->
+    <section class="section section-alt" aria-labelledby="howItWorksHeading">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 id="howItWorksHeading">Three Ways to Build Your Vocabulary</h2>
+            <p>Move from discovering a word to using it confidently.</p>
+          </div>
+        </div>
+
+        <div class="feature-grid">
+          <article class="feature-card">
+            <span class="step-number">01</span>
+            <h3>Explore Meanings &amp; Pairs</h3>
+            <p>
+              Study definitions alongside synonyms and antonyms in the
+              <a href="dictionary.html">Dictionary</a>—and add your own custom words.
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <span class="step-number">02</span>
+            <h3>Practice with Flashcards</h3>
+            <p>
+              Test your recall using interactive flip cards on the
+              <a href="flashcards.html">Flashcards</a> page and mark words as mastered.
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <span class="step-number">03</span>
+            <h3>Challenge Yourself with Quizzes</h3>
+            <p>
+              Pick a category and question style—meanings, synonyms, or antonyms—in the
+              <a href="quiz.html">Vocabulary Quiz</a>.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Site Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <a href="index.html" class="brand">
+          <span class="brand-mark" aria-hidden="true">L</span>
+          <span class="brand-name">Lexaora</span>
+        </a>
+        <p class="footer-note">
+          Learn words with meanings, synonyms, antonyms, and interactive quizzes.
+        </p>
+      </div>
+
+      <nav aria-label="Footer Navigation">
+        <ul class="footer-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="categories.html">Categories</a></li>
+          <li><a href="dictionary.html">Dictionary</a></li>
+          <li><a href="flashcards.html">Flashcards</a></li>
+          <li><a href="quiz.html">Quiz</a></li>
+          <li><a href="progress.html">Progress</a></li>
+        </ul>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="js/vocab-data.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/home.js"></script>
+</body>
+</html>

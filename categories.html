@@ -1,0 +1,266 @@
+<html >
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    name="description"
+    content="Browse curated vocabulary categories on Lexaora including Academic, Business, Emotions, Nature, Technology, and Everyday Advanced."
+  />
+  <title>Lexaora — Word Categories</title>
+  <script>if(localStorage.getItem("lexaora_theme")==="dark")document.documentElement.setAttribute("data-theme","dark");</script>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Site Header & Navigation -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand" aria-label="Lexaora Home">
+        <span class="brand-mark" aria-hidden="true">L</span>
+        <span class="brand-name">Lexaora</span>
+      </a>
+
+      <nav class="primary-nav" id="primaryNav" aria-label="Primary Navigation">
+        <ul class="nav-list">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="categories.html" class="nav-link active" aria-current="page">Categories</a></li>
+          <li><a href="dictionary.html" class="nav-link">Dictionary</a></li>
+          <li><a href="flashcards.html" class="nav-link">Flashcards</a></li>
+          <li><a href="quiz.html" class="nav-link">Quiz</a></li>
+          <li><a href="progress.html" class="nav-link">Progress</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button
+          type="button"
+          class="theme-toggle"
+          id="themeToggle"
+          aria-label="Switch to dark mode"
+          aria-pressed="false"
+        >
+          🌙 Dark
+        </button>
+
+        <button
+          type="button"
+          class="nav-toggle"
+          id="navToggle"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+          aria-controls="primaryNav"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Page Header -->
+    <section class="page-header">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="index.html">Home</a>
+          <span aria-hidden="true">/</span>
+          <span>Word Categories</span>
+        </nav>
+        <h1>Word Categories</h1>
+        <p>
+          Choose a topic to explore meanings, synonyms, and antonyms, or jump directly into
+          flashcards and a targeted vocabulary quiz.
+        </p>
+      </div>
+    </section>
+
+    <!-- Category Filter & Cards -->
+    <section class="section">
+      <div class="container">
+        <div class="pill-row" role="group" aria-label="Filter categories by level">
+          <button type="button" class="filter-pill is-active" data-level="all">All Topics</button>
+          <button type="button" class="filter-pill" data-level="beginner">Beginner Friendly</button>
+          <button type="button" class="filter-pill" data-level="intermediate">Intermediate</button>
+          <button type="button" class="filter-pill" data-level="advanced">Advanced</button>
+        </div>
+
+        <div class="card-grid" id="categoriesGrid">
+          <!-- Academic -->
+          <article class="category-card" data-level="advanced" data-category="academic">
+            <div class="category-top">
+              <span class="category-badge">Academic</span>
+              <span class="word-count">15 Words</span>
+            </div>
+            <h2>Academic &amp; Exam</h2>
+            <p>
+              Essential analytical and persuasive terms for essays, research papers,
+              and competitive exams.
+            </p>
+            <div class="sample-words" aria-label="Sample words">
+              <span class="sample-pill">ubiquitous</span>
+              <span class="sample-pill">corroborate</span>
+              <span class="sample-pill">ambiguous</span>
+              <span class="sample-pill">ephemeral</span>
+            </div>
+            <div class="card-actions">
+              <a href="dictionary.html?category=academic" class="btn btn-primary btn-sm">Browse Words</a>
+              <a href="flashcards.html?category=academic" class="btn btn-outline btn-sm">Flashcards</a>
+              <a href="quiz.html?category=academic" class="btn btn-outline btn-sm">Quiz</a>
+            </div>
+          </article>
+
+          <!-- Business -->
+          <article class="category-card" data-level="intermediate" data-category="business">
+            <div class="category-top">
+              <span class="category-badge">Workplace</span>
+              <span class="word-count">15 Words</span>
+            </div>
+            <h2>Business &amp; Leadership</h2>
+            <p>
+              Sharp vocabulary for professional communication, strategy, negotiation,
+              and team collaboration.
+            </p>
+            <div class="sample-words" aria-label="Sample words">
+              <span class="sample-pill">pragmatic</span>
+              <span class="sample-pill">mitigate</span>
+              <span class="sample-pill">lucrative</span>
+              <span class="sample-pill">consensus</span>
+            </div>
+            <div class="card-actions">
+              <a href="dictionary.html?category=business" class="btn btn-primary btn-sm">Browse Words</a>
+              <a href="flashcards.html?category=business" class="btn btn-outline btn-sm">Flashcards</a>
+              <a href="quiz.html?category=business" class="btn btn-outline btn-sm">Quiz</a>
+            </div>
+          </article>
+
+          <!-- Emotions -->
+          <article class="category-card" data-level="intermediate" data-category="emotions">
+            <div class="category-top">
+              <span class="category-badge">Expression</span>
+              <span class="word-count">15 Words</span>
+            </div>
+            <h2>Emotions &amp; Tone</h2>
+            <p>
+              Expressive words to describe mood, empathy, enthusiasm, frustration,
+              and subtle shifts in tone.
+            </p>
+            <div class="sample-words" aria-label="Sample words">
+              <span class="sample-pill">serene</span>
+              <span class="sample-pill">melancholy</span>
+              <span class="sample-pill">jubilant</span>
+              <span class="sample-pill">apathetic</span>
+            </div>
+            <div class="card-actions">
+              <a href="dictionary.html?category=emotions" class="btn btn-primary btn-sm">Browse Words</a>
+              <a href="flashcards.html?category=emotions" class="btn btn-outline btn-sm">Flashcards</a>
+              <a href="quiz.html?category=emotions" class="btn btn-outline btn-sm">Quiz</a>
+            </div>
+          </article>
+
+          <!-- Nature -->
+          <article class="category-card" data-level="beginner" data-category="nature">
+            <div class="category-top">
+              <span class="category-badge">Science</span>
+              <span class="word-count">15 Words</span>
+            </div>
+            <h2>Nature &amp; Environment</h2>
+            <p>
+              Descriptive language covering landscapes, climate, flora, fauna,
+              and ecological balance.
+            </p>
+            <div class="sample-words" aria-label="Sample words">
+              <span class="sample-pill">verdant</span>
+              <span class="sample-pill">arid</span>
+              <span class="sample-pill">resilient</span>
+              <span class="sample-pill">turbulent</span>
+            </div>
+            <div class="card-actions">
+              <a href="dictionary.html?category=nature" class="btn btn-primary btn-sm">Browse Words</a>
+              <a href="flashcards.html?category=nature" class="btn btn-outline btn-sm">Flashcards</a>
+              <a href="quiz.html?category=nature" class="btn btn-outline btn-sm">Quiz</a>
+            </div>
+          </article>
+
+          <!-- Technology -->
+          <article class="category-card" data-level="intermediate" data-category="technology">
+            <div class="category-top">
+              <span class="category-badge">Digital</span>
+              <span class="word-count">15 Words</span>
+            </div>
+            <h2>Technology &amp; Innovation</h2>
+            <p>
+              Modern terms for computing, design, automation, security, and
+              digital transformation.
+            </p>
+            <div class="sample-words" aria-label="Sample words">
+              <span class="sample-pill">obsolete</span>
+              <span class="sample-pill">scalable</span>
+              <span class="sample-pill">innovative</span>
+              <span class="sample-pill">encrypt</span>
+            </div>
+            <div class="card-actions">
+              <a href="dictionary.html?category=technology" class="btn btn-primary btn-sm">Browse Words</a>
+              <a href="flashcards.html?category=technology" class="btn btn-outline btn-sm">Flashcards</a>
+              <a href="quiz.html?category=technology" class="btn btn-outline btn-sm">Quiz</a>
+            </div>
+          </article>
+
+          <!-- Everyday Advanced -->
+          <article class="category-card" data-level="beginner" data-category="everyday">
+            <div class="category-top">
+              <span class="category-badge">Everyday</span>
+              <span class="word-count">15 Words</span>
+            </div>
+            <h2>Everyday Advanced</h2>
+            <p>
+              Versatile, high-impact words that elevate everyday speaking and writing
+              without sounding forced.
+            </p>
+            <div class="sample-words" aria-label="Sample words">
+              <span class="sample-pill">eloquent</span>
+              <span class="sample-pill">candid</span>
+              <span class="sample-pill">diligent</span>
+              <span class="sample-pill">frugal</span>
+            </div>
+            <div class="card-actions">
+              <a href="dictionary.html?category=everyday" class="btn btn-primary btn-sm">Browse Words</a>
+              <a href="flashcards.html?category=everyday" class="btn btn-outline btn-sm">Flashcards</a>
+              <a href="quiz.html?category=everyday" class="btn btn-outline btn-sm">Quiz</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Site Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <a href="index.html" class="brand">
+          <span class="brand-mark" aria-hidden="true">L</span>
+          <span class="brand-name">Lexaora</span>
+        </a>
+        <p class="footer-note">
+          Learn words with meanings, synonyms, antonyms, and interactive quizzes.
+        </p>
+      </div>
+
+      <nav aria-label="Footer Navigation">
+        <ul class="footer-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="categories.html">Categories</a></li>
+          <li><a href="dictionary.html">Dictionary</a></li>
+          <li><a href="flashcards.html">Flashcards</a></li>
+          <li><a href="quiz.html">Quiz</a></li>
+          <li><a href="progress.html">Progress</a></li>
+        </ul>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="js/vocab-data.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/categories.js"></script>
+</body>
+</html>

@@ -1,0 +1,360 @@
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    name="description"
+    content="Explore words with clear meanings, phonetic pronunciation, example sentences, synonyms, antonyms, custom word addition, and XML structured data on Lexaora."
+  />
+  <title>Lexaora — Word Explorer &amp; Dictionary</title>
+  <script>if(localStorage.getItem("lexaora_theme")==="dark")document.documentElement.setAttribute("data-theme","dark");</script>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Site Header & Navigation -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand" aria-label="Lexaora Home">
+        <span class="brand-mark" aria-hidden="true">L</span>
+        <span class="brand-name">Lexaora</span>
+      </a>
+
+      <nav class="primary-nav" id="primaryNav" aria-label="Primary Navigation">
+        <ul class="nav-list">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="categories.html" class="nav-link">Categories</a></li>
+          <li><a href="dictionary.html" class="nav-link active" aria-current="page">Dictionary</a></li>
+          <li><a href="flashcards.html" class="nav-link">Flashcards</a></li>
+          <li><a href="quiz.html" class="nav-link">Quiz</a></li>
+          <li><a href="progress.html" class="nav-link">Progress</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button
+          type="button"
+          class="theme-toggle"
+          id="themeToggle"
+          aria-label="Switch to dark mode"
+          aria-pressed="false"
+        >
+          🌙 Dark
+        </button>
+
+        <button
+          type="button"
+          class="nav-toggle"
+          id="navToggle"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+          aria-controls="primaryNav"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Page Header -->
+    <section class="page-header">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="index.html">Home</a>
+          <span aria-hidden="true">/</span>
+          <span>Dictionary</span>
+        </nav>
+        <h1>Word Explorer &amp; Dictionary</h1>
+        <p>
+          Search by word, meaning, synonym, or antonym. Add your own vocabulary words with
+          validated forms, or inspect our structured XML vocabulary file below.
+        </p>
+      </div>
+    </section>
+
+    <!-- Search, Filters, Add Word & Word List -->
+    <section class="section">
+      <div class="container">
+        <!-- Add Custom Word Panel (DOM Manipulation + Form Validation) -->
+        <section class="panel custom-word-panel" aria-labelledby="addWordHeading">
+          <div class="custom-word-header">
+            <div>
+              <h2 id="addWordHeading">Add a Custom Vocabulary Word</h2>
+              <p style="margin-bottom: 0;">
+                Expand your personal dictionary—validates every field before adding to the page.
+              </p>
+            </div>
+            <button
+              type="button"
+              id="toggleAddWordBtn"
+              class="btn btn-primary btn-sm"
+              aria-expanded="false"
+              aria-controls="addWordForm"
+            >
+              + Add New Word
+            </button>
+          </div>
+
+          <form class="custom-word-form is-hidden" id="addWordForm" novalidate>
+            <div class="form-status is-hidden" id="addWordStatus" role="status" aria-live="polite"></div>
+
+            <div class="form-grid-3">
+              <div class="field-group">
+                <label for="newWord">Word *</label>
+                <input
+                  type="text"
+                  id="newWord"
+                  class="input"
+                  placeholder="e.g., Astute"
+                  required
+                />
+                <p class="field-error" id="errNewWord"></p>
+              </div>
+
+              <div class="field-group">
+                <label for="newPhonetic">Phonetic Spelling (optional)</label>
+                <input
+                  type="text"
+                  id="newPhonetic"
+                  class="input"
+                  placeholder="e.g., /əˈstjuːt/"
+                />
+                <p class="field-error" id="errNewPhonetic"></p>
+              </div>
+
+              <div class="field-group">
+                <label for="newPos">Part of Speech *</label>
+                <select id="newPos" class="select" required>
+                  <option value="">Select part of speech</option>
+                  <option value="noun">Noun</option>
+                  <option value="verb">Verb</option>
+                  <option value="adjective">Adjective</option>
+                  <option value="adverb">Adverb</option>
+                </select>
+                <p class="field-error" id="errNewPos"></p>
+              </div>
+            </div>
+
+            <div class="form-grid-2">
+              <div class="field-group">
+                <label for="newCategory">Category *</label>
+                <select id="newCategory" class="select" required>
+                  <option value="">Select category</option>
+                  <option value="academic">Academic &amp; Exam</option>
+                  <option value="business">Business &amp; Leadership</option>
+                  <option value="emotions">Emotions &amp; Tone</option>
+                  <option value="nature">Nature &amp; Environment</option>
+                  <option value="technology">Technology &amp; Innovation</option>
+                  <option value="everyday">Everyday Advanced</option>
+                </select>
+                <p class="field-error" id="errNewCategory"></p>
+              </div>
+
+              <div class="field-group">
+                <label for="newLevel">Difficulty Level *</label>
+                <select id="newLevel" class="select" required>
+                  <option value="">Select difficulty</option>
+                  <option value="beginner">Beginner</option>
+                  <option value="intermediate">Intermediate</option>
+                  <option value="advanced">Advanced</option>
+                </select>
+                <p class="field-error" id="errNewLevel"></p>
+              </div>
+            </div>
+
+            <div class="form-grid-2">
+              <div class="field-group">
+                <label for="newMeaning">Meaning (min 10 characters) *</label>
+                <textarea
+                  id="newMeaning"
+                  class="textarea"
+                  placeholder="Clear definition of the word..."
+                  required
+                ></textarea>
+                <p class="field-error" id="errNewMeaning"></p>
+              </div>
+
+              <div class="field-group">
+                <label for="newExample">Example Sentence (min 10 characters) *</label>
+                <textarea
+                  id="newExample"
+                  class="textarea"
+                  placeholder="Write a sentence showing how the word is used..."
+                  required
+                ></textarea>
+                <p class="field-error" id="errNewExample"></p>
+              </div>
+            </div>
+
+            <div class="form-grid-2">
+              <div class="field-group">
+                <label for="newSynonyms">Synonyms (comma-separated) *</label>
+                <input
+                  type="text"
+                  id="newSynonyms"
+                  class="input"
+                  placeholder="e.g., shrewd, sharp, perceptive"
+                  required
+                />
+                <p class="field-error" id="errNewSynonyms"></p>
+              </div>
+
+              <div class="field-group">
+                <label for="newAntonyms">Antonyms (comma-separated) *</label>
+                <input
+                  type="text"
+                  id="newAntonyms"
+                  class="input"
+                  placeholder="e.g., foolish, naive"
+                  required
+                />
+                <p class="field-error" id="errNewAntonyms"></p>
+              </div>
+            </div>
+
+            <div class="hero-actions">
+              <button type="submit" class="btn btn-accent">Save Word to Dictionary</button>
+              <button type="button" id="cancelAddWordBtn" class="btn btn-outline">Cancel</button>
+            </div>
+          </form>
+        </section>
+
+        <!-- Search & Filter Bar -->
+        <form class="filter-bar" id="dictFilterForm" onsubmit="return false;">
+          <div class="field-group">
+            <label for="dictSearchInput">Search Word, Meaning, Synonym, or Antonym</label>
+            <input
+              type="search"
+              id="dictSearchInput"
+              class="input"
+              placeholder="e.g., eloquent, pragmatic, sparse..."
+              autocomplete="off"
+            />
+          </div>
+
+          <div class="field-group">
+            <label for="dictCategorySelect">Category</label>
+            <select id="dictCategorySelect" class="select">
+              <option value="all">All Categories</option>
+              <option value="academic">Academic &amp; Exam</option>
+              <option value="business">Business &amp; Leadership</option>
+              <option value="emotions">Emotions &amp; Tone</option>
+              <option value="nature">Nature &amp; Environment</option>
+              <option value="technology">Technology &amp; Innovation</option>
+              <option value="everyday">Everyday Advanced</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label for="dictPosSelect">Part of Speech</label>
+            <select id="dictPosSelect" class="select">
+              <option value="all">All Types</option>
+              <option value="noun">Noun</option>
+              <option value="verb">Verb</option>
+              <option value="adjective">Adjective</option>
+              <option value="adverb">Adverb</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label for="dictLevelSelect">Difficulty</label>
+            <select id="dictLevelSelect" class="select">
+              <option value="all">All Levels</option>
+              <option value="beginner">Beginner</option>
+              <option value="intermediate">Intermediate</option>
+              <option value="advanced">Advanced</option>
+            </select>
+          </div>
+
+          <button type="button" id="dictResetBtn" class="btn btn-outline">Reset</button>
+        </form>
+
+        <div class="results-meta">
+          <span id="dictResultsCount">Showing 90 words</span>
+          <label class="checkbox-inline">
+            <input type="checkbox" id="dictSavedOnly" />
+            Show saved words only
+          </label>
+        </div>
+
+        <!-- Word Cards Grid -->
+        <div class="word-grid" id="wordGrid">
+          <!-- Dynamically populated by js/dictionary.js -->
+        </div>
+
+        <!-- Structured XML Demonstration Section -->
+        <section class="panel" id="xmlViewerSection" style="margin-top: 2.25rem;" aria-labelledby="xmlHeading">
+          <div class="section-header" style="margin-bottom: 0.85rem;">
+            <div>
+              <h2 id="xmlHeading">Structured Vocabulary XML (<code>data/vocabulary.xml</code>)</h2>
+              <p>
+                Verify well-formed XML structure using <code>DOMParser</code> and inspect the
+                parsed vocabulary records below.
+              </p>
+            </div>
+            <div class="xml-controls" style="margin-bottom: 0;">
+              <button type="button" id="loadXmlBtn" class="btn btn-primary btn-sm">
+                Validate &amp; Parse XML
+              </button>
+              <a href="data/vocabulary.xml" target="_blank" rel="noopener" class="btn btn-outline btn-sm">
+                Open Raw XML File ↗
+              </a>
+            </div>
+          </div>
+
+          <div id="xmlStatusBox" class="xml-status is-hidden" role="status" aria-live="polite"></div>
+
+          <div class="table-wrap is-hidden" id="xmlTableWrap">
+            <table class="history-table">
+              <thead>
+                <tr>
+                  <th scope="col">Term</th>
+                  <th scope="col">Category</th>
+                  <th scope="col">Part of Speech</th>
+                  <th scope="col">Synonyms</th>
+                  <th scope="col">Antonyms</th>
+                </tr>
+              </thead>
+              <tbody id="xmlTableBody"></tbody>
+            </table>
+          </div>
+
+          <pre class="xml-preview is-hidden" id="xmlRawPreview"><code id="xmlRawCode"></code></pre>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <!-- Site Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <a href="index.html" class="brand">
+          <span class="brand-mark" aria-hidden="true">L</span>
+          <span class="brand-name">Lexaora</span>
+        </a>
+        <p class="footer-note">
+          Learn words with meanings, synonyms, antonyms, and interactive quizzes.
+        </p>
+      </div>
+
+      <nav aria-label="Footer Navigation">
+        <ul class="footer-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="categories.html">Categories</a></li>
+          <li><a href="dictionary.html">Dictionary</a></li>
+          <li><a href="flashcards.html">Flashcards</a></li>
+          <li><a href="quiz.html">Quiz</a></li>
+          <li><a href="progress.html">Progress</a></li>
+        </ul>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="js/vocab-data.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/dictionary.js"></script>
+</body>
+</html>

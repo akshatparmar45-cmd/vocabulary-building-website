@@ -1,0 +1,198 @@
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    name="description"
+    content="Challenge yourself with Lexaora vocabulary quizzes on word meanings, synonyms, and antonyms."
+  />
+  <title>Lexaora — Vocabulary Quiz</title>
+  <script>if(localStorage.getItem("lexaora_theme")==="dark")document.documentElement.setAttribute("data-theme","dark");</script>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Site Header & Navigation -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand" aria-label="Lexaora Home">
+        <span class="brand-mark" aria-hidden="true">L</span>
+        <span class="brand-name">Lexaora</span>
+      </a>
+
+      <nav class="primary-nav" id="primaryNav" aria-label="Primary Navigation">
+        <ul class="nav-list">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="categories.html" class="nav-link">Categories</a></li>
+          <li><a href="dictionary.html" class="nav-link">Dictionary</a></li>
+          <li><a href="flashcards.html" class="nav-link">Flashcards</a></li>
+          <li><a href="quiz.html" class="nav-link active" aria-current="page">Quiz</a></li>
+          <li><a href="progress.html" class="nav-link">Progress</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button
+          type="button"
+          class="theme-toggle"
+          id="themeToggle"
+          aria-label="Switch to dark mode"
+          aria-pressed="false"
+        >
+          🌙 Dark
+        </button>
+
+        <button
+          type="button"
+          class="nav-toggle"
+          id="navToggle"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+          aria-controls="primaryNav"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Page Header -->
+    <section class="page-header">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="index.html">Home</a>
+          <span aria-hidden="true">/</span>
+          <span>Quiz</span>
+        </nav>
+        <h1>Vocabulary Quiz</h1>
+        <p>
+          Configure a custom quiz by category and question type—test your knowledge of
+          meanings, synonyms, and antonyms with instant explanations.
+        </p>
+      </div>
+    </section>
+
+    <!-- Quiz Setup & Active Area -->
+    <section class="section">
+      <div class="container quiz-layout">
+        <!-- Quiz Configuration Panel -->
+        <aside class="panel" aria-labelledby="quizSetupHeading">
+          <h2 id="quizSetupHeading">Quiz Settings</h2>
+          <form class="quiz-setup-form" id="quizSetupForm">
+            <div class="field-group">
+              <label for="quizCategory">Word Category</label>
+              <select id="quizCategory" class="select">
+                <option value="all">All Categories (Mixed)</option>
+                <option value="academic">Academic &amp; Exam</option>
+                <option value="business">Business &amp; Leadership</option>
+                <option value="emotions">Emotions &amp; Tone</option>
+                <option value="nature">Nature &amp; Environment</option>
+                <option value="technology">Technology &amp; Innovation</option>
+                <option value="everyday">Everyday Advanced</option>
+              </select>
+            </div>
+
+            <div class="field-group">
+              <label for="quizType">Question Type</label>
+              <select id="quizType" class="select">
+                <option value="mixed">Mixed (Meanings, Synonyms &amp; Antonyms)</option>
+                <option value="meaning">Match the Meaning</option>
+                <option value="synonym">Pick the Synonym</option>
+                <option value="antonym">Pick the Antonym</option>
+              </select>
+            </div>
+
+            <div class="field-group">
+              <label for="quizCount">Number of Questions</label>
+              <select id="quizCount" class="select">
+                <option value="5">5 Questions</option>
+                <option value="10" selected>10 Questions</option>
+                <option value="15">15 Questions</option>
+                <option value="20">20 Questions</option>
+              </select>
+            </div>
+
+            <button type="submit" id="startQuizBtn" class="btn btn-primary">Start New Quiz</button>
+          </form>
+        </aside>
+
+        <!-- Active Quiz & Results Column -->
+        <div>
+          <!-- Active Question Card -->
+          <section class="panel quiz-question-card" id="quizActivePanel" aria-labelledby="quizPromptHeading">
+            <div class="quiz-header-meta">
+              <span class="badge" id="quizTypeBadge">Synonym Match</span>
+              <span id="quizProgressText">Question 1 of 10</span>
+              <span id="quizScoreText">Score: 0</span>
+            </div>
+
+            <div class="progress-track" aria-hidden="true" style="margin-bottom: 1.25rem;">
+              <div class="progress-fill" id="quizProgressFill" style="width: 10%;"></div>
+            </div>
+
+            <h2 id="quizPromptHeading">Which word is a synonym of “Mitigate”?</h2>
+
+            <div class="quiz-options" id="quizOptions" role="group" aria-label="Answer choices">
+              <!-- Populated by js/quiz.js -->
+            </div>
+
+            <div class="quiz-feedback" id="quizFeedback">
+              Select an option above to check your answer and read the explanation.
+            </div>
+
+            <div class="quiz-footer-actions">
+              <button type="button" id="quizNextBtn" class="btn btn-primary">Next Question →</button>
+            </div>
+          </section>
+
+          <!-- Results Summary Panel (shown after finishing quiz via JS) -->
+          <section class="panel quiz-results-panel is-hidden" id="quizResultsPanel" aria-labelledby="quizResultsHeading">
+            <div class="score-circle" id="quizFinalPercent">80%</div>
+            <h2 id="quizResultsHeading">Quiz Complete!</h2>
+            <p id="quizResultsSummary">You answered 8 out of 10 questions correctly.</p>
+
+            <div class="review-list" id="quizReviewList"></div>
+
+            <div class="hero-actions" style="justify-content: center;">
+              <button type="button" id="quizRetryBtn" class="btn btn-primary">Retry Quiz</button>
+              <a href="progress.html" class="btn btn-outline">View My Progress</a>
+            </div>
+          </section>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Site Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <a href="index.html" class="brand">
+          <span class="brand-mark" aria-hidden="true">L</span>
+          <span class="brand-name">Lexaora</span>
+        </a>
+        <p class="footer-note">
+          Learn words with meanings, synonyms, antonyms, and interactive quizzes.
+        </p>
+      </div>
+
+      <nav aria-label="Footer Navigation">
+        <ul class="footer-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="categories.html">Categories</a></li>
+          <li><a href="dictionary.html">Dictionary</a></li>
+          <li><a href="flashcards.html">Flashcards</a></li>
+          <li><a href="quiz.html">Quiz</a></li>
+          <li><a href="progress.html">Progress</a></li>
+        </ul>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="js/vocab-data.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/quiz.js"></script>
+</body>
+</html>

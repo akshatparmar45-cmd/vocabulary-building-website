@@ -1,0 +1,404 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<vocabulary project="Lexaora" version="2.0">
+  <category id="academic" name="Academic &amp; Exam" level="advanced">
+    <word id="ubiquitous" pos="adjective" level="advanced">
+      <term>Ubiquitous</term>
+      <phonetic>/juːˈbɪk.wɪ.təs/</phonetic>
+      <meaning>Present, appearing, or found everywhere at the same time.</meaning>
+      <example>Smartphones have become ubiquitous in modern daily life.</example>
+      <synonyms>
+        <synonym>omnipresent</synonym>
+        <synonym>pervasive</synonym>
+        <synonym>universal</synonym>
+      </synonyms>
+      <antonyms>
+        <antonym>rare</antonym>
+        <antonym>scarce</antonym>
+        <antonym>uncommon</antonym>
+      </antonyms>
+    </word>
+    <word id="corroborate" pos="verb" level="advanced">
+      <term>Corroborate</term>
+      <phonetic>/kəˈrɒb.ə.reɪt/</phonetic>
+      <meaning>To confirm or give support to a statement, theory, or finding with evidence.</meaning>
+      <example>Two independent experiments corroborated the researcher's hypothesis.</example>
+      <synonyms>
+        <synonym>confirm</synonym>
+        <synonym>verify</synonym>
+        <synonym>substantiate</synonym>
+      </synonyms>
+      <antonyms>
+        <antonym>contradict</antonym>
+        <antonym>refute</antonym>
+        <antonym>disprove</antonym>
+      </antonyms>
+    </word>
+    <word id="cogent" pos="adjective" level="advanced">
+      <term>Cogent</term>
+      <phonetic>/ˈkəʊ.dʒənt/</phonetic>
+      <meaning>Clear, logical, and convincing in argument or presentation.</meaning>
+      <example>The debater presented a cogent case backed by verified statistics.</example>
+      <synonyms>
+        <synonym>convincing</synonym>
+        <synonym>compelling</synonym>
+        <synonym>persuasive</synonym>
+      </synonyms>
+      <antonyms>
+        <antonym>unconvincing</antonym>
+        <antonym>weak</antonym>
+        <antonym>muddled</antonym>
+      </antonyms>
+    </word>
+    <word id="ephemeral" pos="adjective" level="advanced">
+      <term>Ephemeral</term>
+      <phonetic>/ɪˈfem.ər.əl/</phonetic>
+      <meaning>Lasting for only a very short time.</meaning>
+      <example>Social media trends are often ephemeral, fading within days.</example>
+      <synonyms>
+        <synonym>fleeting</synonym>
+        <synonym>transient</synonym>
+        <synonym>brief</synonym>
+      </synonyms>
+      <antonyms>
+        <antonym>permanent</antonym>
+        <antonym>enduring</antonym>
+        <antonym>lasting</antonym>
+      </antonyms>
+    </word>
+  </category>
+
+  <category id="business" name="Business &amp; Leadership" level="intermediate">
+    <word id="pragmatic" pos="adjective" level="intermediate">
+      <term>Pragmatic</term>
+      <phonetic>/præɡˈmæt.ɪk/</phonetic>
+      <meaning>Dealing with things sensibly and realistically based on practical considerations.</meaning>
+      <example>The manager took a pragmatic approach to solving the budget shortfall.</example>
+      <synonyms>
+        <synonym>practical</synonym>
+        <synonym>realistic</synonym>
+        <synonym>sensible</synonym>
+      </synonyms>
+      <antonyms>
+        <antonym>idealistic</antonym>
+        <antonym>impractical</antonym>
+        <antonym>unrealistic</antonym>
+      </antonyms>
+    </word>
+    <word id="mitigate" pos="verb" level="intermediate">
+      <term>Mitigate</term>
+      <phonetic>/ˈmɪt.ɪ.ɡeɪt/</phonetic>
+      <meaning>To make something less severe, harmful, or painful.</meaning>
+      <example>Diversifying suppliers helps mitigate the risk of shipping delays.</example>
+      <synonyms>
+        <synonym>alleviate</synonym>
+        <synonym>reduce</synonym>
+        <synonym>lessen</synonym>
+      </synonyms>
+      <antonyms>
+        <antonym>aggravate</antonym>
+        <antonym>worsen</antonym>
+        <antonym>intensify</antonym>
+      </antonyms>
+    </word>
+    <word id="consensus" pos="noun" level="beginner">
+      <term>Consensus</term>
+      <phonetic>/kənˈsen.səs/</phonetic>
+      <meaning>General agreement among a group of people.</meaning>
+      <example>After an hour of discussion, the team reached a consensus on the launch date.</example>
+      <synonyms>
+        <synonym>agreement</synonym>
+        <synonym>accord</synonym>
+        <synonym>unanimity</synonym>
+      </synonyms>
+      <antonyms>
+        <antonym>disagreement</antonym>
+        <antonym>conflict</antonym>
+        <antonym>discord</antonym>
+      </antonyms>
+    </word>
+    <word id="acumen" pos="noun" level="advanced">
+      <term>Acumen</term>
+      <phonetic>/ˈæk.jə.mən/</phonetic>
+      <meaning>The ability to make good judgments and quick, smart decisions.</meaning>
+      <example>Her financial acumen helped turn the struggling division profitable.</example>
+      <synonyms>
+        <synonym>insight</synonym>
+        <synonym>shrewdness</synonym>
+        <synonym>astuteness</synonym>
+      </synonyms>
+      <antonyms>
+        <antonym>naivety</antonym>
+        <antonym>folly</antonym>
+        <antonym>ignorance</antonym>
+      </antonyms>
+    </word>
+  </category>
+
+  <category id="emotions" name="Emotions &amp; Tone" level="intermediate">
+    <word id="serene" pos="adjective" level="beginner">
+      <term>Serene</term>
+      <phonetic>/səˈriːn/</phonetic>
+      <meaning>Calm, peaceful, and untroubled.</meaning>
+      <example>Walking by the lake at dawn gave her a serene sense of clarity.</example>
+      <synonyms>
+        <synonym>tranquil</synonym>
+        <synonym>calm</synonym>
+        <synonym>peaceful</synonym>
+      </synonyms>
+      <antonyms>
+        <antonym>agitated</antonym>
+        <antonym>anxious</antonym>
+        <antonym>turbulent</antonym>
+      </antonyms>
+    </word>
+    <word id="jubilant" pos="adjective" level="intermediate">
+      <term>Jubilant</term>
+      <phonetic>/ˈdʒuː.bɪ.lənt/</phonetic>
+      <meaning>Feeling or expressing great happiness and triumph.</meaning>
+      <example>The crowd grew jubilant when the final goal secured the championship.</example>
+      <synonyms>
+        <synonym>elated</synonym>
+        <synonym>overjoyed</synonym>
+        <synonym>ecstatic</synonym>
+      </synonyms>
+      <antonyms>
+        <antonym>despondent</antonym>
+        <antonym>miserable</antonym>
+        <antonym>crestfallen</antonym>
+      </antonyms>
+    </word>
+    <word id="empathetic" pos="adjective" level="beginner">
+      <term>Empathetic</term>
+      <phonetic>/ˌem.pəˈθet.ɪk/</phonetic>
+      <meaning>Showing an ability to understand and share the feelings of another person.</meaning>
+      <example>An empathetic listener makes people feel heard without judgment.</example>
+      <synonyms>
+        <synonym>compassionate</synonym>
+        <synonym>understanding</synonym>
+        <synonym>sympathetic</synonym>
+      </synonyms>
+      <antonyms>
+        <antonym>callous</antonym>
+        <antonym>insensitive</antonym>
+        <antonym>unsympathetic</antonym>
+      </antonyms>
+    </word>
+    <word id="ambivalent" pos="adjective" level="advanced">
+      <term>Ambivalent</term>
+      <phonetic>/æmˈbɪv.ə.lənt/</phonetic>
+      <meaning>Having mixed feelings or contradictory ideas about someone or something.</meaning>
+      <example>Many graduates feel ambivalent about leaving campus for a new city.</example>
+      <synonyms>
+        <synonym>conflicted</synonym>
+        <synonym>uncertain</synonym>
+        <synonym>torn</synonym>
+      </synonyms>
+      <antonyms>
+        <antonym>decisive</antonym>
+        <antonym>certain</antonym>
+        <antonym>resolute</antonym>
+      </antonyms>
+    </word>
+  </category>
+
+  <category id="nature" name="Nature &amp; Environment" level="beginner">
+    <word id="verdant" pos="adjective" level="beginner">
+      <term>Verdant</term>
+      <phonetic>/ˈvɜː.dənt/</phonetic>
+      <meaning>Green with grass or other rich vegetation; lush and thriving.</meaning>
+      <example>After the spring rains, the valley turned vibrant and verdant.</example>
+      <synonyms>
+        <synonym>lush</synonym>
+        <synonym>leafy</synonym>
+        <synonym>flourishing</synonym>
+      </synonyms>
+      <antonyms>
+        <antonym>barren</antonym>
+        <antonym>arid</antonym>
+        <antonym>parched</antonym>
+      </antonyms>
+    </word>
+    <word id="resilient" pos="adjective" level="beginner">
+      <term>Resilient</term>
+      <phonetic>/rɪˈzɪl.i.ənt/</phonetic>
+      <meaning>Able to withstand or recover quickly from difficult conditions.</meaning>
+      <example>Coastal wetlands act as a resilient buffer against seasonal storms.</example>
+      <synonyms>
+        <synonym>hardy</synonym>
+        <synonym>adaptable</synonym>
+        <synonym>tough</synonym>
+      </synonyms>
+      <antonyms>
+        <antonym>fragile</antonym>
+        <antonym>vulnerable</antonym>
+        <antonym>delicate</antonym>
+      </antonyms>
+    </word>
+    <word id="pristine" pos="adjective" level="intermediate">
+      <term>Pristine</term>
+      <phonetic>/ˈprɪs.tiːn/</phonetic>
+      <meaning>In its original, unspoiled condition; completely clean and fresh.</meaning>
+      <example>Conservationists work hard to protect the park's pristine alpine lakes.</example>
+      <synonyms>
+        <synonym>unspoiled</synonym>
+        <synonym>untouched</synonym>
+        <synonym>immaculate</synonym>
+      </synonyms>
+      <antonyms>
+        <antonym>polluted</antonym>
+        <antonym>corrupted</antonym>
+        <antonym>damaged</antonym>
+      </antonyms>
+    </word>
+    <word id="sustainable" pos="adjective" level="beginner">
+      <term>Sustainable</term>
+      <phonetic>/səˈsteɪ.nə.bəl/</phonetic>
+      <meaning>Able to be maintained over the long term without depleting natural resources.</meaning>
+      <example>Solar microgrids offer a sustainable power source for rural villages.</example>
+      <synonyms>
+        <synonym>renewable</synonym>
+        <synonym>eco-friendly</synonym>
+        <synonym>viable</synonym>
+      </synonyms>
+      <antonyms>
+        <antonym>unsustainable</antonym>
+        <antonym>wasteful</antonym>
+        <antonym>depleting</antonym>
+      </antonyms>
+    </word>
+  </category>
+
+  <category id="technology" name="Technology &amp; Innovation" level="intermediate">
+    <word id="scalable" pos="adjective" level="intermediate">
+      <term>Scalable</term>
+      <phonetic>/ˈskeɪ.lə.bəl/</phonetic>
+      <meaning>Able to grow or handle increased workload smoothly without losing performance.</meaning>
+      <example>Cloud infrastructure makes the app scalable for millions of users.</example>
+      <synonyms>
+        <synonym>expandable</synonym>
+        <synonym>adaptable</synonym>
+        <synonym>extensible</synonym>
+      </synonyms>
+      <antonyms>
+        <antonym>rigid</antonym>
+        <antonym>inflexible</antonym>
+        <antonym>limited</antonym>
+      </antonyms>
+    </word>
+    <word id="innovative" pos="adjective" level="beginner">
+      <term>Innovative</term>
+      <phonetic>/ˈɪn.ə.veɪ.tɪv/</phonetic>
+      <meaning>Featuring new, original, and creative methods or ideas.</meaning>
+      <example>The lab designed an innovative battery that charges in ten minutes.</example>
+      <synonyms>
+        <synonym>inventive</synonym>
+        <synonym>pioneering</synonym>
+        <synonym>original</synonym>
+      </synonyms>
+      <antonyms>
+        <antonym>conventional</antonym>
+        <antonym>traditional</antonym>
+        <antonym>unoriginal</antonym>
+      </antonyms>
+    </word>
+    <word id="encrypt" pos="verb" level="beginner">
+      <term>Encrypt</term>
+      <phonetic>/ɪnˈkrɪpt/</phonetic>
+      <meaning>To convert information into a coded form to prevent unauthorized access.</meaning>
+      <example>Messaging apps encrypt chats so only the sender and recipient can read them.</example>
+      <synonyms>
+        <synonym>encode</synonym>
+        <synonym>cipher</synonym>
+        <synonym>scramble</synonym>
+      </synonyms>
+      <antonyms>
+        <antonym>decrypt</antonym>
+        <antonym>decode</antonym>
+        <antonym>expose</antonym>
+      </antonyms>
+    </word>
+    <word id="robust" pos="adjective" level="intermediate">
+      <term>Robust</term>
+      <phonetic>/rəʊˈbʌst/</phonetic>
+      <meaning>Strong, reliable, and able to withstand errors or heavy usage.</meaning>
+      <example>Form validation ensures robust data quality across the platform.</example>
+      <synonyms>
+        <synonym>resilient</synonym>
+        <synonym>sturdy</synonym>
+        <synonym>dependable</synonym>
+      </synonyms>
+      <antonyms>
+        <antonym>fragile</antonym>
+        <antonym>brittle</antonym>
+        <antonym>unreliable</antonym>
+      </antonyms>
+    </word>
+  </category>
+
+  <category id="everyday" name="Everyday Advanced" level="beginner">
+    <word id="eloquent" pos="adjective" level="intermediate">
+      <term>Eloquent</term>
+      <phonetic>/ˈel.ə.kwənt/</phonetic>
+      <meaning>Fluent, persuasive, and expressive in speaking or writing.</meaning>
+      <example>She delivered an eloquent speech that moved the entire audience.</example>
+      <synonyms>
+        <synonym>articulate</synonym>
+        <synonym>fluent</synonym>
+        <synonym>expressive</synonym>
+      </synonyms>
+      <antonyms>
+        <antonym>inarticulate</antonym>
+        <antonym>hesitant</antonym>
+        <antonym>halting</antonym>
+      </antonyms>
+    </word>
+    <word id="candid" pos="adjective" level="beginner">
+      <term>Candid</term>
+      <phonetic>/ˈkæn.dɪd/</phonetic>
+      <meaning>Truthful and straightforward; frank and open in expression.</meaning>
+      <example>We appreciated her candid feedback on the presentation.</example>
+      <synonyms>
+        <synonym>frank</synonym>
+        <synonym>honest</synonym>
+        <synonym>direct</synonym>
+      </synonyms>
+      <antonyms>
+        <antonym>evasive</antonym>
+        <antonym>guarded</antonym>
+        <antonym>deceptive</antonym>
+      </antonyms>
+    </word>
+    <word id="succinct" pos="adjective" level="intermediate">
+      <term>Succinct</term>
+      <phonetic>/səkˈsɪŋkt/</phonetic>
+      <meaning>Briefly and clearly expressed without unnecessary words.</meaning>
+      <example>Keep your project summary succinct so readers grasp the main point fast.</example>
+      <synonyms>
+        <synonym>concise</synonym>
+        <synonym>brief</synonym>
+        <synonym>terse</synonym>
+      </synonyms>
+      <antonyms>
+        <antonym>verbose</antonym>
+        <antonym>wordy</antonym>
+        <antonym>rambling</antonym>
+      </antonyms>
+    </word>
+    <word id="astute" pos="adjective" level="intermediate">
+      <term>Astute</term>
+      <phonetic>/əˈstjuːt/</phonetic>
+      <meaning>Having an ability to accurately assess situations or people and turn them to advantage.</meaning>
+      <example>An astute observer noticed the subtle pattern right away.</example>
+      <synonyms>
+        <synonym>shrewd</synonym>
+        <synonym>perceptive</synonym>
+        <synonym>sharp</synonym>
+      </synonyms>
+      <antonyms>
+        <antonym>naive</antonym>
+        <antonym>foolish</antonym>
+        <antonym>obtuse</antonym>
+      </antonyms>
+    </word>
+  </category>
+</vocabulary>
